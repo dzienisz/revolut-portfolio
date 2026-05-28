@@ -88,6 +88,8 @@ function processSell(
       pnlPLN: pnl * tx.fxRate,
       currency: tx.currency,
       fxRate: tx.fxRate,
+      dateAcquired: tx.dateAcquired ?? lot.date,
+      securityName: tx.securityName,
     });
 
     lot.quantity -= sellQty;
@@ -151,6 +153,9 @@ function processDividend(tx: Transaction): { dividend: DividendRecord; cashFlow:
       amountPLN,
       currency: tx.currency,
       fxRate: tx.fxRate,
+      withholdingTax: tx.withholdingTax,
+      grossAmount: tx.grossAmount,
+      securityName: tx.securityName,
     },
     cashFlow: { date: tx.date, amount, amountPLN, type: 'dividend' },
   };

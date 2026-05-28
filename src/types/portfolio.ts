@@ -29,6 +29,8 @@ export interface RealizedTrade {
   pnlPLN: number;
   currency: string;
   fxRate: number;
+  dateAcquired?: Date;
+  securityName?: string;
 }
 
 export interface DividendRecord {
@@ -38,6 +40,9 @@ export interface DividendRecord {
   amountPLN: number;
   currency: string;
   fxRate: number;
+  withholdingTax?: number;
+  grossAmount?: number;
+  securityName?: string;
 }
 
 export interface PortfolioState {

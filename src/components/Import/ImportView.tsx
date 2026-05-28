@@ -3,6 +3,7 @@ import type { Transaction } from '../../types/transaction';
 import type { ValidationError } from '../../types/transaction';
 import { parseCSVFile } from '../../utils/csvParser';
 import { FileDropZone } from './FileDropZone';
+import { ImportInstructions } from './ImportInstructions';
 import { TransactionTable } from './TransactionTable';
 
 interface ImportViewProps {
@@ -50,6 +51,8 @@ export function ImportView({ transactions, onImport, onClear }: ImportViewProps)
       </div>
 
       <FileDropZone onFileSelected={handleFile} isLoading={isLoading} />
+
+      <ImportInstructions />
 
       {fileName && !isLoading && (
         <p className="text-sm text-gray-500">
