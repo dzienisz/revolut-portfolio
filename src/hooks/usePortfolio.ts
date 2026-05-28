@@ -21,6 +21,11 @@ export interface SerializedTransaction {
   totalAmount: number;
   currency: string;
   fxRate: number;
+  securityName?: string;
+  isin?: string;
+  dateAcquired?: string;
+  withholdingTax?: number;
+  grossAmount?: number;
 }
 
 function serializeTransactions(txs: Transaction[]): SerializedTransaction[] {
@@ -28,6 +33,7 @@ function serializeTransactions(txs: Transaction[]): SerializedTransaction[] {
     ...tx,
     date: tx.date.toISOString(),
     type: tx.type,
+    dateAcquired: tx.dateAcquired?.toISOString(),
   }));
 }
 
@@ -36,6 +42,7 @@ function deserializeTransactions(data: SerializedTransaction[]): Transaction[] {
     ...d,
     date: new Date(d.date),
     type: d.type as Transaction['type'],
+    dateAcquired: d.dateAcquired ? new Date(d.dateAcquired) : undefined,
   }));
 }
 

@@ -11,6 +11,32 @@ export interface RawTransaction {
   'FX Rate': string;
 }
 
+export interface RawRevolutSell {
+  'Date acquired': string;
+  'Date sold': string;
+  Symbol: string;
+  'Security name': string;
+  ISIN: string;
+  Country: string;
+  Quantity: string;
+  'Cost basis': string;
+  'Gross proceeds': string;
+  'Gross PnL': string;
+  Currency: string;
+}
+
+export interface RawRevolutDividend {
+  Date: string;
+  Symbol: string;
+  'Security name': string;
+  ISIN: string;
+  Country: string;
+  'Gross amount': string;
+  'Withholding tax': string;
+  'Net Amount': string;
+  Currency: string;
+}
+
 export interface Transaction {
   date: Date;
   ticker: string;
@@ -20,6 +46,11 @@ export interface Transaction {
   totalAmount: number;
   currency: string;
   fxRate: number;
+  securityName?: string;
+  isin?: string;
+  dateAcquired?: Date;
+  withholdingTax?: number;
+  grossAmount?: number;
 }
 
 export interface ValidationError {
